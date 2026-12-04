@@ -1,0 +1,8 @@
+{
+...
+  "voiceEnabled": true,
+  "voice": {
+    "enabled": true,
+    "mode": "tap"
+  }
+}
