@@ -21,3 +21,6 @@ In skills, we can add script or other doc next to the md file.
 
 `claude agents` to see current agents running
 
+## To test
+
+`claude --model sonnet --advisor opus`
