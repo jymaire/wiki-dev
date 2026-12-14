@@ -6,7 +6,7 @@ Bridge s'utilise quand on sait d'avance qu'il va falloir plusieurs implémentati
 
 ## Exemples (généré par IA)
 
-Adapter
+### Adapter
 
 ``` java
 // Ce que notre code attend
@@ -30,7 +30,9 @@ class PrinterAdapter implements Logger {
 }
 ```
 
-Bridge
+Ce que ça permet: utiliser notre `OldPrinter` avec notre `Logger`.
+
+### Bridge
 
 ```java
 // Axe 1 : Implémentation (le canal technique)
@@ -57,5 +59,6 @@ class Alert extends Message {
 
 // Utilisation : on combine librement les deux axes
 Message urgentSms = new Alert(new SmsSender());
-``
+```
+
 
