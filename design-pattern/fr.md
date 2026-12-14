@@ -35,30 +35,59 @@ Ce que ça permet: utiliser notre `OldPrinter` avec notre `Logger`.
 ### Bridge
 
 ```java
-// Axe 1 : Implémentation (le canal technique)
+// --- AXE 1 : L'Implémentation (le canal technique) ---
 interface Sender {
     void send(String text);
 }
-class EmailSender implements Sender { public void send(String t) { /* ... */ } }
-class SmsSender implements Sender   { public void send(String t) { /* ... */ } }
 
-// Axe 2 : Abstraction (le métier) qui contient le "pont" (sender)
+class EmailSender implements Sender {
+    public void send(String t) { System.out.println("[Email] " + t); }
+}
+
+class SmsSender implements Sender {
+    public void send(String t) { System.out.println("[SMS] " + t); }
+}
+
+// --- AXE 2 : L'Abstraction (la logique métier) ---
 abstract class Message {
-    protected final Sender sender;
+    protected final Sender sender; // Le "pont"
 
     protected Message(Sender sender) { this.sender = sender; }
     abstract void notifyUser(String content);
 }
 
+// 1ère spécialisation métier : l'alerte urgente
 class Alert extends Message {
     Alert(Sender sender) { super(sender); }
 
     @Override
-    void notifyUser(String content) { sender.send("URGENT: " + content); }
+    void notifyUser(String content) {
+        sender.send("URGENT : " + content.toUpperCase());
+    }
 }
 
-// Utilisation : on combine librement les deux axes
-Message urgentSms = new Alert(new SmsSender());
+// 2ème spécialisation métier : le rapport quotidien
+class Report extends Message {
+    Report(Sender sender) { super(sender); }
+
+    @Override
+    void notifyUser(String content) {
+        String formatted = "--- Rapport du jour ---\n" + content;
+        sender.send(formatted);
+    }
+}
+
+// --- UTILISATION ---
+public class Main {
+    public static void main(String[] args) {
+        // On combine librement n'importe quel Message avec n'importe quel Sender
+        Message urgentSms = new Alert(new SmsSender());
+        Message dailyReportEmail = new Report(new EmailSender());
+
+        urgentSms.notifyUser("Serveur hors ligne");
+        dailyReportEmail.notifyUser("142 ventes aujourd'hui");
+    }
+}
 ```
 
-
+Ce que ça permet: découpler notre `Sender` du type de `Message` envoyé.
